@@ -30,6 +30,8 @@ buildPythonPackage {
   format = "wheel";
   src = onnxruntime.dist;
 
+  passthru = { inherit (onnxruntime) cudaSupport; };
+
   unpackPhase = ''
     cp -r $src dist
     chmod +w dist
